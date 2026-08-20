@@ -6,7 +6,7 @@
 export type Lang = "es" | "en";
 
 export const LANGUAGES: Lang[] = ["es", "en"];
-export const DEFAULT_LANG: Lang = "es";
+export const DEFAULT_LANG: Lang = "en";
 
 type Leaf = Record<Lang, string>;
 type Node = Leaf | { [key: string]: Node };
@@ -17,22 +17,22 @@ function isLeaf(node: Node): node is Leaf {
 
 export const DICT = {
   picker: {
-    season: { es: "Estación", en: "Season" },
-    language: { es: "Idioma", en: "Language" },
+    season: { es: "Season", en: "Season" },
+    language: { es: "Language", en: "Language" },
   },
   seasons: {
-    spring: { es: "Primavera", en: "Spring" },
-    summer: { es: "Verano", en: "Summer" },
-    autumn: { es: "Otoño", en: "Autumn" },
-    winter: { es: "Invierno", en: "Winter" },
+    spring: { es: "Spring", en: "Spring" },
+    summer: { es: "Summer", en: "Summer" },
+    autumn: { es: "Autumn", en: "Autumn" },
+    winter: { es: "Winter", en: "Winter" },
   },
   nav: {
-    aria: { es: "Secciones", en: "Sections" },
-    home: { es: "Inicio", en: "Home" },
+    aria: { es: "Sections", en: "Sections" },
+    home: { es: "Home", en: "Home" },
     stack: { es: "Stack", en: "Stack" },
-    experience: { es: "Experiencia", en: "Experience" },
-    project: { es: "Proyecto", en: "Project" },
-    contact: { es: "Contacto", en: "Contact" },
+    experience: { es: "Journey", en: "Journey" },
+    project: { es: "Project", en: "Project" },
+    contact: { es: "Contact", en: "Contact" },
   },
   header: {
     availability: {
@@ -41,128 +41,129 @@ export const DICT = {
     },
   },
   hero: {
-    greeting: { es: "Hola, soy", en: "Hi, I am" },
+    greeting: { es: "Hi, I am", en: "Hi, I am" },
     roleLine: {
-      es: "Software Engineer & Tech Lead.",
-      en: "Software Engineer & Tech Lead.",
+      es: "AI/ML Developer & Full-Stack Engineer.",
+      en: "AI/ML Developer & Full-Stack Engineer.",
     },
     tagline: {
-      es: "Especializado en ERPs y aplicaciones full-stack para empresas.",
-      en: "Specialised in ERPs and full-stack apps for businesses.",
+      es: "Building intelligent systems with RAG, LangChain, and FastAPI.",
+      en: "Building intelligent systems with RAG, LangChain, and FastAPI.",
     },
-    cv: { es: "Descargar CV", en: "Download CV" },
-    hire: { es: "Contactarme", en: "Contact me" },
-    scroll: { es: "Scroll para explorar", en: "Scroll to explore" },
+    cv: { es: "Download CV", en: "Download CV" },
+    hire: { es: "Contact me", en: "Contact me" },
+    scroll: { es: "Scroll to explore", en: "Scroll to explore" },
     keysHint: {
-      es: "· hover sobre las teclas",
+      es: "· hover over the keys",
       en: "· hover over the keys",
     },
   },
   stack: {
     title: { es: "Tech Stack", en: "Tech Stack" },
     hint: {
-      es: "(hint: pasa el ratón por una tecla)",
+      es: "(hint: hover over a key)",
       en: "(hint: hover over a key)",
     },
     hintMobile: {
-      es: "Las herramientas con las que construyo.",
+      es: "The tools I build with.",
       en: "The tools I build with.",
     },
   },
   experience: {
-    title: { es: "Experience", en: "Experience" },
+    title: { es: "Journey", en: "Journey" },
     subtitle: {
-      es: "Mi trayectoria profesional.",
-      en: "My professional journey.",
+      es: "Education, certifications, and the path so far.",
+      en: "Education, certifications, and the path so far.",
     },
   },
   projects: {
-    kicker: { es: "proyecto", en: "project" },
-    viewMore: { es: "Ver más", en: "View more" },
-    openSite: { es: "Abrir sitio", en: "Visit site" },
-    viewCode: { es: "Ver código", en: "View code" },
-    close: { es: "Cerrar", en: "Close" },
+    kicker: { es: "project", en: "project" },
+    viewMore: { es: "View more", en: "View more" },
+    openSite: { es: "Visit site", en: "Visit site" },
+    viewCode: { es: "View code", en: "View code" },
+    close: { es: "Close", en: "Close" },
     stackLabel: { es: "Stack", en: "Stack" },
-    overview: { es: "Resumen", en: "Overview" },
+    overview: { es: "Overview", en: "Overview" },
   },
   contact: {
-    kicker: { es: "contacto", en: "contact" },
-    title: { es: "¿Hablamos?", en: "Let's talk?" },
+    kicker: { es: "contact", en: "contact" },
+    title: { es: "Let's connect?", en: "Let's connect?" },
     body: {
-      es: "Si lo que has visto te interesa, el teclado ya está listo para recibir el primer mensaje.",
-      en: "If what you've seen interests you, the keyboard is ready for the first message.",
+      es: "If what you've seen interests you, feel free to reach out. I'm always open to collaborating on AI/ML projects.",
+      en: "If what you've seen interests you, feel free to reach out. I'm always open to collaborating on AI/ML projects.",
     },
-    copyEmail: { es: "Copiar email", en: "Copy email" },
-    openMail: { es: "Abrir mail", en: "Open mailto" },
+    copyEmail: { es: "Copy email", en: "Copy email" },
+    openMail: { es: "Open mailto", en: "Open mailto" },
     github: { es: "GitHub", en: "GitHub" },
     linkedin: { es: "LinkedIn", en: "LinkedIn" },
-    emailToast: { es: "Email copiado", en: "Email copied" },
+    youtube: { es: "YouTube", en: "YouTube" },
+    emailToast: { es: "Email copied", en: "Email copied" },
     footer: {
-      es: "© 2026 Txema Albero. Todos los derechos reservados.",
-      en: "© 2026 Txema Albero. All rights reserved.",
+      es: "© 2026 Phani Kumar Varre. All rights reserved.",
+      en: "© 2026 Phani Kumar Varre. All rights reserved.",
     },
   },
   keyboard: {
     taglines: {
-      javascript: {
-        es: "Donde empezó todo. Sigue aquí, sigue mandando.",
-        en: "Where it all started. Still here, still in charge.",
+      python: {
+        es: "My primary weapon. From ML models to APIs.",
+        en: "My primary weapon. From ML models to APIs.",
       },
-      typescript: {
-        es: "Mismo JS, con cinturón de seguridad.",
-        en: "Same JS, with a seatbelt.",
+      javascript: {
+        es: "Making things interactive on the web.",
+        en: "Making things interactive on the web.",
       },
       html5: {
-        es: "Los huesos de cualquier página.",
-        en: "The bones of any page.",
+        es: "The foundation of every web page.",
+        en: "The foundation of every web page.",
       },
       css: {
-        es: "El detalle que separa lo bueno de lo bonito.",
-        en: "What separates good from beautiful.",
-      },
-      tailwindcss: {
-        es: "Utility-first. Diseño en el HTML.",
-        en: "Utility-first. Design inside the HTML.",
-      },
-      python: {
-        es: "Se lee como inglés, escala como cohete.",
-        en: "Reads like English, scales like a rocket.",
+        es: "Turning layouts into something worth looking at.",
+        en: "Turning layouts into something worth looking at.",
       },
       react: {
-        es: "Componentes, componentes, componentes.",
-        en: "Components, components, components.",
+        es: "Components all the way down.",
+        en: "Components all the way down.",
       },
       nextdotjs: {
-        es: "React adulto: routing, SSR, edge.",
-        en: "React all grown up: routing, SSR, edge.",
+        es: "Full-stack React with SSR and routing.",
+        en: "Full-stack React with SSR and routing.",
       },
-      vuedotjs: {
-        es: "El frontend más relajado.",
-        en: "The most relaxed frontend.",
-      },
-      nodedotjs: {
-        es: "JavaScript en el servidor.",
-        en: "JavaScript on the server.",
-      },
-      php: {
-        es: "Mueve más web de la que crees.",
-        en: "Runs more of the web than you think.",
-      },
-      odoo: {
-        es: "ERP que no hace llorar.",
-        en: "ERP that doesn't make you cry.",
-      },
-      postgresql: {
-        es: "La base de datos aburrida que siempre funciona.",
-        en: "The boring database that always works.",
+      fastapi: {
+        es: "Fast, async, and built for production APIs.",
+        en: "Fast, async, and built for production APIs.",
       },
       docker: {
-        es: "Igual en mi máquina, igual en producción.",
+        es: "Same on my machine, same in production.",
         en: "Same on my machine, same in production.",
       },
       git: {
-        es: "Historia y máquina del tiempo del código.",
-        en: "History and a time machine for your code.",
+        es: "Version control and time travel for code.",
+        en: "Version control and time travel for code.",
+      },
+      postman: {
+        es: "Testing and debugging APIs the right way.",
+        en: "Testing and debugging APIs the right way.",
+      },
+      postgresql: {
+        es: "The reliable database that just works.",
+        en: "The reliable database that just works.",
+      },
+      mongodb: {
+        es: "Flexible NoSQL for unstructured data.",
+        en: "Flexible NoSQL for unstructured data.",
+      },
+      qdrant: {
+        es: "Vector database for semantic search and RAG.",
+        en: "Vector database for semantic search and RAG.",
+      },
+      huggingface: {
+        es: "Open-source AI models, embeddings, and inference.",
+        en: "Open-source AI models, embeddings, and inference.",
+      },
+      langchain: {
+        es: "Orchestrating LLM workflows and RAG pipelines.",
+        en: "Orchestrating LLM workflows and RAG pipelines.",
       },
     },
   },

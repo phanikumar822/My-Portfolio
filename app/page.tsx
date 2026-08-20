@@ -16,163 +16,100 @@ import { useIsMobile } from "@/lib/useIsMobile";
 import { SKILLS_FLAT } from "@/lib/skills";
 import type { Lang } from "@/lib/i18n";
 
-const EMAIL = "josemariaalberobelamendia@gmail.com";
+const EMAIL = "1818phani@gmail.com";
 
-// Localised content lives in `{ es, en }` objects inside these arrays so the
-// page can be a straightforward array.map() at render time. Tech names stay
-// as plain strings (they're brand names, not localised).
 type Localised = { es: string; en: string };
 
 type Project = ProjectDetail & {
   align: "left" | "right";
-  section: "project1" | "project2" | "project3" | "project4";
+  section: "project1" | "project2" | "project3";
 };
 
 const projects: Project[] = [
   {
     num: "01",
     name: {
-      es: "Contestador IA de Reseñas Google",
-      en: "AI Responder for Google Reviews",
+      es: "Production-Level RAG Chatbot",
+      en: "Production-Level RAG Chatbot",
     },
     stack: [
-      "Next.js",
       "FastAPI",
       "Python",
-      "PostgreSQL",
-      "Supabase",
-      "Claude API",
-      "Stripe",
-      "Celery",
+      "LangChain",
+      "LangGraph",
+      "Qdrant",
+      "Groq",
+      "React",
+      "Docker",
     ],
     desc: {
-      es: "SaaS que genera respuestas personalizadas a reseñas de Google Business Profile con IA, manteniendo el tono de la marca.",
-      en: "SaaS that generates personalised replies to Google Business Profile reviews with AI while keeping the brand tone.",
+      es: "End-to-end RAG pipeline for document-based Q&A with vector storage, reranking, and source tracking.",
+      en: "End-to-end RAG pipeline for document-based Q&A with vector storage, reranking, and source tracking.",
     },
     details: {
-      es: "Plataforma orientada a negocios locales en España para gestionar sus reseñas de Google Business Profile. El sistema hace polling cada 15 minutos, llama a Claude para generar respuestas alineadas con el tono de marca y las publica automáticamente (o las manda a revisión). Incluye Stripe con suscripciones y Customer Portal, autenticación con Google OAuth + PKCE, alertas por email/SMS para reseñas negativas y un dashboard con métricas.",
-      en: "A platform for local businesses in Spain to manage their Google Business Profile reviews. The system polls every 15 minutes, uses Claude to draft replies in the brand's tone and publishes them automatically (or sends them to review). Stripe handles subscriptions and Customer Portal, auth is Google OAuth with PKCE, and negative reviews fire email/SMS alerts. Dashboard with metrics included.",
+      es: "Architected a production-grade Retrieval Augmented Generation system. Upload any PDF and ask questions in natural language — the AI retrieves relevant chunks from Qdrant vector storage, reranks them for precision, and generates accurate answers with source citations. Built with FastAPI backend, React frontend, LangChain for orchestration, and Groq for blazing-fast LLM inference. Deployed on Render with memory-optimized embedding strategies.",
+      en: "Architected a production-grade Retrieval Augmented Generation system. Upload any PDF and ask questions in natural language — the AI retrieves relevant chunks from Qdrant vector storage, reranks them for precision, and generates accurate answers with source citations. Built with FastAPI backend, React frontend, LangChain for orchestration, and Groq for blazing-fast LLM inference. Deployed on Render with memory-optimized embedding strategies.",
     },
-    url: "https://revio.txemaalbero.com/",
-    media: [
-      "/projects/revio/landing.png",
-      "/projects/revio/dashboard.png",
-      "/projects/revio/alertas.png",
-      "/projects/revio/analiticas.png",
-      "/projects/revio/negocios.png",
-      "/projects/revio/analiticas-ia.png",
-    ],
-    highlights: ["nextdotjs", "tailwindcss", "python", "postgresql"],
+    url: "https://regal-narwhal-faf5a6.netlify.app/",
+    github: "https://github.com/phanikumar822/Rag-Pipeline",
+    media: [],
+    highlights: ["python", "fastapi", "react", "postgresql"],
     align: "left",
     section: "project1",
   },
   {
     num: "02",
     name: {
-      es: "Control de Temperaturas APPCC",
-      en: "HACCP Temperature Control",
+      es: "AI-Powered Secure Donation Platform",
+      en: "AI-Powered Secure Donation Platform",
     },
     stack: [
-      "Next.js 16",
+      "Next.js",
       "FastAPI",
-      "Python",
       "PostgreSQL",
-      "Supabase",
-      "Claude API",
-      "Stripe",
-      "Celery",
+      "Docker",
+      "AI/ML",
+      "QR Verification",
     ],
     desc: {
-      es: "App para restaurantes que digitaliza el registro de temperaturas APPCC y genera planes e informes automáticos para inspecciones sanitarias.",
-      en: "App for restaurants that digitises HACCP temperature logs and auto-generates plans and reports for food safety inspections.",
+      es: "Secure donation platform that verifies emergency fundraisers and detects fraud using AI-powered image analysis and real-time risk scoring.",
+      en: "Secure donation platform that verifies emergency fundraisers and detects fraud using AI-powered image analysis and real-time risk scoring.",
     },
     details: {
-      es: "Digitaliza el control APPCC completo de un restaurante: registros de temperatura, trazabilidad, alérgenos y generación asistida por IA de los planes HACCP. Integración con Open Food Facts para importar alérgenos, MFA en la autenticación, multi-idioma con next-intl y pagos por suscripción con Stripe. Backend 100% async con FastAPI + SQLAlchemy y tareas en Celery.",
-      en: "Full HACCP digitisation for a restaurant: temperature logs, traceability, allergens, and AI-assisted generation of HACCP plans. Integrates with Open Food Facts for allergens, MFA-protected auth, i18n with next-intl, subscription billing with Stripe. Fully async backend with FastAPI + SQLAlchemy and Celery workers.",
+      es: "Built an AI-powered secure donation platform that verifies emergency fundraisers and detects fraudulent content using QR verification, image analysis, and real-time fraud-risk scoring. Implemented end-to-end flows for fundraiser verification, donor-facing QR code checks, and automated image-based fraud detection with ML models. Deployed a production-ready stack ensuring data integrity and transaction security.",
+      en: "Built an AI-powered secure donation platform that verifies emergency fundraisers and detects fraudulent content using QR verification, image analysis, and real-time fraud-risk scoring. Implemented end-to-end flows for fundraiser verification, donor-facing QR code checks, and automated image-based fraud detection with ML models. Deployed a production-ready stack ensuring data integrity and transaction security.",
     },
-    url: "https://aptia.txemaalbero.com/",
-    media: [
-      "/projects/aptia/landing.png",
-      "/projects/aptia/panel.png",
-      "/projects/aptia/registros.png",
-      "/projects/aptia/carta-alergenos.png",
-      "/projects/aptia/inspeccion.png",
-      "/projects/aptia/cuestionario.png",
-    ],
-    highlights: ["nextdotjs", "tailwindcss", "python", "postgresql", "typescript"],
-    badge: { es: "En desarrollo", en: "In progress" },
+    media: [],
+    highlights: ["nextdotjs", "python", "postgresql", "docker"],
     align: "right",
     section: "project2",
   },
   {
     num: "03",
     name: {
-      es: "Gestor de Finanzas Personales",
-      en: "Personal Finance Tracker",
+      es: "Smart Attendance System",
+      en: "Smart Attendance System",
     },
     stack: [
-      "Django",
       "Python",
-      "SQLite",
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Chart.js",
-      "pandas",
+      "FastAPI",
+      "LangChain",
+      "Qdrant",
+      "HTML/CSS/JS",
     ],
     desc: {
-      es: "Dashboard para seguimiento de ingresos, gastos y objetivos de ahorro con visualizaciones gráficas, importación desde Excel e informes mensuales.",
-      en: "Dashboard to track income, expenses and savings goals with visual charts, Excel import and monthly reports.",
+      es: "Full-stack attendance platform with an LLM-driven conversational agent for automating HR queries and policy retrieval.",
+      en: "Full-stack attendance platform with an LLM-driven conversational agent for automating HR queries and policy retrieval.",
     },
     details: {
-      es: "Aplicación Django clásica (MVT) para finanzas personales: categorización de gastos, objetivos de ahorro, importación masiva desde Excel (xlsx/xls) y gráficos con Chart.js. Temas claro/oscuro hechos con CSS puro y sin dependencias frontend. Un proyecto que prioriza simplicidad y robustez: sin frameworks en el cliente, autenticación nativa de Django, base de datos SQLite.",
-      en: "Classic Django (MVT) app for personal finance: expense categorisation, savings goals, bulk import from Excel (xlsx/xls) and Chart.js-powered graphs. Light/dark themes in pure CSS with zero frontend dependencies. A project that favours simplicity and robustness: no client framework, Django's built-in auth, SQLite storage.",
+      es: "Developed a full-stack smart attendance tracking platform featuring an LLM-driven conversational agent to automate HR queries. Integrated LangChain and Qdrant to retrieve internal policies and answer employee questions instantly. Built with a Python/FastAPI backend and a clean HTML/CSS/JavaScript frontend.",
+      en: "Developed a full-stack smart attendance tracking platform featuring an LLM-driven conversational agent to automate HR queries. Integrated LangChain and Qdrant to retrieve internal policies and answer employee questions instantly. Built with a Python/FastAPI backend and a clean HTML/CSS/JavaScript frontend.",
     },
-    github: "https://github.com/Txemalon/Gestor-de-gastos-personales",
-    media: [
-      "/projects/gestor-gastos/dashboard.png",
-      "/projects/gestor-gastos/wallets.png",
-      "/projects/gestor-gastos/transacciones.png",
-      "/projects/gestor-gastos/categorias.png",
-      "/projects/gestor-gastos/reportes.png",
-      "/projects/gestor-gastos/inversiones.png",
-    ],
-    highlights: ["python", "javascript", "html5", "css"],
+    url: "https://www.smart-attend.publicvm.com",
+    media: [],
+    highlights: ["python", "fastapi", "javascript", "html5"],
     align: "left",
     section: "project3",
-  },
-  {
-    num: "04",
-    name: {
-      es: "Tienda online de dianas",
-      en: "Dartboards e-commerce",
-    },
-    stack: [
-      "Next.js 15",
-      "React",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "NextAuth",
-      "Stripe",
-      "Framer Motion",
-    ],
-    desc: {
-      es: "E-commerce moderno para venta de dianas con pagos integrados, autenticación social, panel de administración y animaciones fluidas.",
-      en: "Modern e-commerce for dartboards with integrated payments, social auth, an admin panel and smooth animations.",
-    },
-    details: {
-      es: "Tienda online completa con catálogo, carrito y checkout con Stripe. NextAuth con Google OAuth y credenciales, rate limiting con Upstash Redis, validación con Zod y un panel de administración separado (AdminJS sobre Express, puerto 3001). Transiciones y microinteracciones con Framer Motion para darle un acabado más premium que una tienda al uso.",
-      en: "A full e-commerce with catalogue, cart and Stripe checkout. NextAuth with Google OAuth and credentials, Upstash Redis for rate limiting, Zod validation, and a separate admin panel (AdminJS on Express, port 3001). Framer Motion powers transitions and micro-interactions for a more premium feel than a typical shop.",
-    },
-    media: [
-      "/projects/dianas/packs.png",
-      "/projects/dianas/catalogo.png",
-    ],
-    highlights: ["nextdotjs", "react", "typescript", "tailwindcss", "postgresql"],
-    badge: { es: "En construcción", en: "Under construction" },
-    align: "right",
-    section: "project4",
   },
 ];
 
@@ -186,33 +123,37 @@ const experiences: Array<{
   stack: string[];
 }> = [
   {
-    role: { es: "Tech Lead", en: "Tech Lead" },
-    company: "Activalink",
-    period: { es: "2023 — Presente", en: "2023 — Present" },
-    location: { es: "Alcoy, España", en: "Alcoy, Spain" },
+    role: { es: "B.Tech in Computer Science", en: "B.Tech in Computer Science" },
+    company: "IARE, Hyderabad",
+    period: { es: "2025 — 2029", en: "2025 — 2029" },
+    location: { es: "Hyderabad, India", en: "Hyderabad, India" },
     summary: {
-      es: "Activalink implementa y adapta ERPs para pymes y grandes empresas. Desarrollo módulos y personalizaciones custom sobre Odoo, integraciones a medida y proyectos de implantación llave en mano. Lidero un equipo de 3 desarrolladores: nuestro trabajo se mide en tiempo ahorrado y errores evitados.",
-      en: "Activalink implements and customises ERPs for SMBs and large companies. I build custom modules and personalisations on top of Odoo, bespoke integrations, and end-to-end implementation projects. I lead a team of 3 developers: our work is measured in time saved and errors avoided.",
+      es: "Pursuing a Bachelor's degree in Computer Science with a strong focus on AI/ML, Gen AI, and full-stack development. Actively building production-grade projects and sharing knowledge through technical content creation.",
+      en: "Pursuing a Bachelor's degree in Computer Science with a strong focus on AI/ML, Gen AI, and full-stack development. Actively building production-grade projects and sharing knowledge through technical content creation.",
     },
     bullets: [
       {
-        es: "OCR de facturas en Odoo — de 4 h/día a 30 min (−87 %).",
-        en: "Invoice OCR in Odoo — from 4 h/day down to 30 min (−87 %).",
+        es: "Built production-level RAG pipelines with LangChain, LangGraph, Qdrant, and FastAPI.",
+        en: "Built production-level RAG pipelines with LangChain, LangGraph, Qdrant, and FastAPI.",
       },
       {
-        es: "Logística con mapa interactivo — −60 % errores de seguimiento.",
-        en: "Interactive logistics map — −60 % tracking errors.",
+        es: "Certified in Claude Code and AI Fundamentals.",
+        en: "Certified in Claude Code and AI Fundamentals.",
       },
       {
-        es: "Conciliación automática — cierre contable de 3 días a medio día.",
-        en: "Automated reconciliation — monthly close from 3 days to half a day.",
+        es: "Active technical content creator on YouTube (PhaniTechVerse).",
+        en: "Active technical content creator on YouTube (PhaniTechVerse).",
       },
       {
-        es: "Dashboards financieros — detección temprana de facturas sin emitir.",
-        en: "Financial dashboards — early detection of uninvoiced orders.",
+        es: "Participated in multiple technical hackathons.",
+        en: "Participated in multiple technical hackathons.",
+      },
+      {
+        es: "Hosted a technical event for Alpha Forge — 'Trending Technologies'.",
+        en: "Hosted a technical event for Alpha Forge — 'Trending Technologies'.",
       },
     ],
-    stack: ["Odoo", "Python", "PostgreSQL", "Next.js", "TypeScript", "Docker"],
+    stack: ["Python", "FastAPI", "LangChain", "LangGraph", "React", "Docker", "Qdrant"],
   },
 ];
 
@@ -220,8 +161,6 @@ function pick<T>(loc: { es: T; en: T }, lang: Lang): T {
   return loc[lang];
 }
 
-// Hero name split per word so each can rise independently. Whitespace
-// preserved as its own span so the line wraps naturally if needed.
 function HeroWord({
   text,
   delay,
@@ -246,9 +185,6 @@ export default function Home() {
   return (
     <SmoothScroll>
       <div className="relative">
-        {/* Desktop: persistent 3D scene fullscreen behind content. On mobile
-            the canvas lives inside the hero instead (see below) so it scrolls
-            away and the rest of the page is clean, fast 2D. */}
         {!isMobile && (
           <div className="fixed inset-0 z-0">
             <FrozenKeyboard />
@@ -262,11 +198,8 @@ export default function Home() {
               data-cursor="hover"
               className="text-sm font-semibold tracking-tight text-ice-100 whitespace-nowrap"
             >
-              Txema Albero
+              Phani Kumar
             </span>
-            {/* Wrapper (not the pill itself) carries the hide: .status-pill
-                hard-sets display:inline-flex, which beats Tailwind's .hidden
-                due to CSS source order, so hiding must happen on a parent. */}
             <span className="hidden md:inline-flex">
               <span className="status-pill">{t("header.availability")}</span>
             </span>
@@ -275,7 +208,7 @@ export default function Home() {
             <SeasonPicker />
             <span className="hidden md:inline-flex">
             <a
-              href="https://github.com/Txemalon/3d-portfolio"
+              href="https://github.com/phanikumar822"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="hover"
@@ -299,8 +232,6 @@ export default function Home() {
             data-kb-section="hero"
             className="min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14"
           >
-            {/* Mobile-only 3D centerpiece. Lives inside the hero (scrolls away
-                with it) and takes pointer events so keycaps are tappable. */}
             {isMobile && (
               <div className="w-full h-[34vh] mt-12 -mb-4 pointer-events-auto">
                 <FrozenKeyboard mobile />
@@ -314,9 +245,9 @@ export default function Home() {
                 {t("hero.greeting")}
               </p>
               <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-bold tracking-[-0.03em] text-ice-50 leading-[0.92] whitespace-nowrap">
-                <HeroWord text="Txema" delay={120} />
+                <HeroWord text="Phani" delay={120} />
                 <br />
-                <HeroWord text="Albero" delay={260} className="text-ice-400" />
+                <HeroWord text="Kumar" delay={260} className="text-ice-400" />
               </h1>
               <p
                 className="mt-8 text-base sm:text-lg md:text-xl text-ice-200 max-w-xl leading-relaxed fade-in-up"
@@ -333,7 +264,7 @@ export default function Home() {
                 style={{ ["--d" as string]: "700ms" }}
               >
                 <a
-                  href={lang === "en" ? "/cv_en.pdf" : "/cv.pdf"}
+                  href="/cv.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -361,12 +292,9 @@ export default function Home() {
                 >
                   {t("hero.hire")}
                 </button>
-                {/* Mobile-only full-width break: forces the social icons onto
-                    their own row below the two primary buttons. Hidden on md+
-                    so desktop keeps everything on a single line. */}
                 <div className="basis-full h-0 md:hidden" aria-hidden />
                 <a
-                  href="https://es.linkedin.com/in/jose-mar%C3%ADa-albero-belamendia-b9319a246"
+                  href="https://www.linkedin.com/in/phanikumarvarre/"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -379,7 +307,7 @@ export default function Home() {
                   </svg>
                 </a>
                 <a
-                  href="https://github.com/Txemalon"
+                  href="https://github.com/phanikumar822"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -391,10 +319,23 @@ export default function Home() {
                     <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
                   </svg>
                 </a>
+                <a
+                  href="https://www.youtube.com/@PhaniTechVerse"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="hover"
+                  data-magnetic
+                  className="frost-icon"
+                  aria-label="YouTube"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                </a>
               </div>
             </div>
 
-            {/* Animated scroll indicator at bottom */}
+            {/* Scroll indicator */}
             <div
               className="mt-10 md:mt-auto flex items-center gap-3 fade-in-up"
               style={{ ["--d" as string]: "900ms" }}
@@ -409,10 +350,7 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Stack — desktop relies on the 200vh scroll + sticky title while
-              the keyboard does the talking on hover. On mobile (md:) that
-              choreography is gone, so we drop the tall scroll and render a
-              real, legible skills grid with the same taglines. */}
+          {/* Stack */}
           <section
             data-kb-section="stack"
             className="relative md:min-h-[200vh] p-6 sm:p-10 md:p-14"
@@ -432,8 +370,6 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              {/* Mobile skills grid (recovers the hover interaction as static
-                  content the keyboard can't surface on touch). */}
               {isMobile && (
                 <div className="md:hidden mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 pointer-events-auto">
                   {SKILLS_FLAT.map((s) => (
@@ -466,12 +402,7 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Experience — title is sticky at top-24 (feels anchored) but sits
-              BEHIND the cards (z-0 vs. card wrapper's z-10), so as you scroll
-              the card slides over the title. The section has no extra filler
-              beyond the cards, so when you scroll past the last card the
-              section ends and the title un-pins and exits the viewport at the
-              same time — giving the "anchored then both disappear" feel. */}
+          {/* Journey (Education + Certifications + Achievements) */}
           <section
             data-kb-section="experience"
             className="relative p-6 sm:p-10 md:p-14 pb-24"
@@ -568,11 +499,7 @@ export default function Home() {
                 className={
                   p.align === "left"
                     ? "max-w-xl relative"
-                    : // Right-aligned cards get extra right padding on md+ so
-                      // the action buttons ("Ver más") don't sit under the
-                      // fixed SectionNav dots on the right edge. On mobile they
-                      // collapse to a normal left-aligned full-width card.
-                      "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
+                    : "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
                 }
               >
                 <Reveal>
@@ -585,13 +512,6 @@ export default function Home() {
                     {pick(p.name, lang)}
                   </h2>
                 </Reveal>
-                {p.badge ? (
-                  <Reveal delay={140}>
-                    <span className="inline-block text-[10px] uppercase tracking-widest text-ice-300 border border-ice-700 rounded-full px-2 py-0.5 mb-4">
-                      {pick(p.badge, lang)}
-                    </span>
-                  </Reveal>
-                ) : null}
                 <Reveal delay={180}>
                   <p className="text-base sm:text-lg text-ice-200 leading-relaxed mb-6">
                     {pick(p.desc, lang)}
@@ -620,8 +540,8 @@ export default function Home() {
                   <div
                     className={
                       p.align === "right"
-                        ? "flex md:justify-end pointer-events-auto"
-                        : "flex pointer-events-auto"
+                        ? "flex gap-3 md:justify-end pointer-events-auto"
+                        : "flex gap-3 pointer-events-auto"
                     }
                   >
                     <button
@@ -645,14 +565,37 @@ export default function Home() {
                         <path d="M5 12h14M13 5l7 7-7 7" />
                       </svg>
                     </button>
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="hover"
+                        data-magnetic
+                        className="frost-btn frost-btn--primary"
+                      >
+                        {t("projects.openSite")}
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="14"
+                          height="14"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          aria-hidden
+                        >
+                          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                        </svg>
+                      </a>
+                    )}
                   </div>
                 </Reveal>
               </div>
             </section>
           ))}
 
-          {/* Contact — copy pinned to the left so the (large, hero-posed)
-              keyboard on the right has room to bob its random keys. */}
+          {/* Contact */}
           <section
             data-kb-section="contact"
             className="relative py-24 md:min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14 overflow-hidden"
@@ -691,7 +634,7 @@ export default function Home() {
                     {t("contact.openMail")}
                   </a>
                   <a
-                    href="https://github.com/Txemalon"
+                    href="https://github.com/phanikumar822"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"
@@ -700,13 +643,22 @@ export default function Home() {
                     {t("contact.github")}
                   </a>
                   <a
-                    href="https://es.linkedin.com/in/jose-mar%C3%ADa-albero-belamendia-b9319a246"
+                    href="https://www.linkedin.com/in/phanikumarvarre/"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"
                     className="frost-btn"
                   >
                     {t("contact.linkedin")}
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@PhaniTechVerse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="hover"
+                    className="frost-btn"
+                  >
+                    {t("contact.youtube")}
                   </a>
                 </div>
               </Reveal>
